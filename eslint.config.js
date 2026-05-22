@@ -1,16 +1,15 @@
-# React + Vite
+function Skills() {
+  return (
+    <section className="bg-slate-50 p-5 rounded-xl shadow hover:shadow-lg transition">
+      <h2 className="text-2xl font-semibold text-blue-700 mb-3">Навички</h2>
+      <ul className="list-disc pl-6 text-slate-700 space-y-2">
+        <li>Основи кібербезпеки</li>
+        <li>Робота з базами даних</li>
+        <li>Створення вебсторінок</li>
+        <li>Якісне консультування клієнтів</li>
+      </ul>
+    </section>
+  );
+}
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+export default Skills;

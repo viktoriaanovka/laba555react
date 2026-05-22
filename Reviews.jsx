@@ -1,13 +1,40 @@
-function Experience() {
+import { useEffect, useState } from 'react';
+
+function Footer() {
+  const [storageItems, setStorageItems] = useState([]);
+
+  useEffect(() => {
+    const systemInfo = {
+      react_os_platform: navigator.platform || 'Невідомо',
+      react_browser_userAgent: navigator.userAgent,
+      react_browser_language: navigator.language,
+    };
+
+    Object.entries(systemInfo).forEach(([key, value]) => {
+      localStorage.setItem(key, value);
+    });
+
+    setStorageItems(Object.entries(localStorage));
+  }, []);
+
   return (
-    <section className="bg-slate-50 p-5 rounded-xl shadow hover:shadow-lg transition">
-      <h2 className="text-2xl font-semibold text-blue-700 mb-3">Досвід</h2>
-      <ul className="list-disc pl-6 text-slate-700 space-y-2">
-        <li>Створення вебсайту для курсової роботи</li>
-        <li>Досвід роботи з базами даних</li>
-      </ul>
-    </section>
+    <footer className="bg-slate-200 text-slate-800 py-5 px-6">
+      <p className="text-center font-semibold mb-4">
+        Email: viktoriaanovka532@gmail.com
+      </p>
+
+      <div>
+        <h3 className="font-bold mb-2">Дані localStorage</h3>
+        <ul className="list-disc pl-6 space-y-1">
+          {storageItems.map(([key, value]) => (
+            <li key={key}>
+              <span className="font-semibold">{key}:</span> {value}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </footer>
   );
 }
 
-export default Experience;
+export default Footer;
